@@ -1,0 +1,716 @@
+
+/* ==========================================
+   CONFIGURACIÓN GENERAL
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f2f8ff;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #031c3b;
+}
+
+/* ==========================================
+   FONDO ACUÁTICO
+   ========================================== */
+.fondo-acuatico {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
+    background:
+        linear-gradient(
+            rgba(2, 24, 57, .18),
+            rgba(2, 24, 57, .18)
+        ),
+        url("imagenes/Fondo.jpg") center center / cover no-repeat;
+}
+
+/* ==========================================
+   BARRA LATERAL
+   ========================================== */
+.sidebar {
+    position: relative;
+    flex: 0 0 210px;
+    width: 210px;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 14px 11px;
+    border: 1px solid rgba(48, 190, 255, .52);
+    border-radius: 30px;
+    background: rgba(3, 30, 68, .90);
+    box-shadow:
+        inset 0 0 22px rgba(0, 174, 255, .12),
+        5px 0 25px rgba(0, 10, 30, .25);
+}
+
+/* LOGOTIPO */
+.marca {
+    text-align: center;
+    padding: 0 4px 24px;
+}
+
+.logo {
+    width: 175px;
+    height: 180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* ==========================================
+   MENÚ
+   ========================================== */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 49px;
+    padding: 5px 12px;
+    color: #e7f2ff;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid transparent;
+    border-radius: 34px;
+    transition: .25s ease;
+}
+
+.menu-item:hover {
+    background: rgba(0, 156, 225, .35);
+    border-color: rgba(67, 215, 255, .45);
+}
+
+.menu-item.activo {
+    background: linear-gradient(100deg, #087bc9, #05b7f1);
+    border-color: #43d7ff;
+    box-shadow:
+        0 0 12px #00aaff,
+        inset 0 0 10px rgba(255,255,255,.15);
+}
+
+.menu-item i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 33px;
+    width: 33px;
+    height: 33px;
+    color: #d9efff;
+    font-size: 23px;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+   ========================================== */
+.principal {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 20px 16px 23px;
+}
+
+/* ==========================================
+   ENCABEZADO
+   ========================================== */
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 62px;
+    padding: 0 3px 8px;
+    border-bottom: 1px solid rgba(54, 184, 255, .22);
+}
+
+.titulo-seccion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.icono-grafica {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    color: #08b9ed;
+    font-size: 34px;
+    filter: drop-shadow(0 0 8px rgba(0, 190, 255, .35));
+}
+
+.titulo-seccion h1 {
+    color: #f3f8ff;
+    font-size: 24px;
+    line-height: 1.1;
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.titulo-seccion p {
+    margin-top: 4px;
+    color: #d5e8fb;
+    font-size: 12px;
+}
+
+/* ==========================================
+   ESTADO DEL SISTEMA
+   ========================================== */
+.estado-sistema {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    color: #e9f4ff;
+    font-size: 12px;
+    white-space: nowrap;
+    border: 1px solid rgba(37, 155, 222, .35);
+    border-radius: 30px;
+    background: rgba(1, 24, 57, .88);
+}
+
+.punto-en-linea {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #0bdc65;
+    box-shadow: 0 0 10px rgba(0, 255, 104, .55);
+}
+
+.texto-en-linea {
+    color: #38e879;
+}
+
+.separador {
+    width: 1px;
+    height: 24px;
+    margin: 0 4px;
+    background: rgba(210, 233, 255, .45);
+}
+
+/* ==========================================
+   FECHA Y RELOJ
+   ========================================== */
+.informacion-fecha,
+.informacion-hora {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.informacion-fecha i,
+.informacion-hora i {
+    color: #d9efff;
+    font-size: 17px;
+}
+
+#fecha,
+#reloj {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   BOTONES DE PERIODOS
+   ========================================== */
+.periodos {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 12px 3px 13px;
+}
+
+.periodo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 175px;
+    height: 47px;
+    color: #edf6ff;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid rgba(93, 171, 229, .38);
+    border-radius: 32px;
+    background: linear-gradient(
+        180deg,
+        rgba(40, 85, 139, .85),
+        rgba(13, 48, 91, .92)
+    );
+    box-shadow: inset 0 1px 8px rgba(255,255,255,.06);
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.periodo:hover {
+    border-color: #31d7ff;
+    background: linear-gradient(180deg, #087fc2, #075b9c);
+}
+
+.periodo.seleccionado {
+    border: 1px solid #31d7ff;
+    background: linear-gradient(180deg, #0ca9e9, #0874c8);
+    box-shadow:
+        0 0 13px rgba(0, 190, 255, .8),
+        inset 0 0 10px rgba(255,255,255,.18);
+}
+
+/* ==========================================
+   ESPACIO PARA GRÁFICAS
+   ========================================== */
+.espacio-contenido {
+    width: 100%;
+    min-height: calc(100vh - 135px);
+}
+
+/* ==========================================
+   ADAPTACIÓN GENERAL
+   ========================================== */
+@media (max-width: 1050px) {
+
+    .sidebar {
+        flex-basis: 190px;
+        width: 190px;
+    }
+
+    .logo {
+        width: 155px;
+        height: 165px;
+    }
+
+    .principal {
+        padding-left: 20px;
+        padding-right: 18px;
+    }
+
+    .estado-sistema {
+        padding: 9px 11px;
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .periodo {
+        width: 175px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .fondo-acuatico {
+        min-height: 100vh;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        flex-basis: auto;
+        border-radius: 0 0 24px 24px;
+        padding: 10px;
+    }
+
+    .marca {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 5px 10px;
+    }
+
+    .logo {
+        width: 100px;
+        height: 95px;
+    }
+
+    .menu {
+        flex-direction: row;
+        gap: 5px;
+        overflow-x: auto;
+    }
+
+    .menu-item {
+        min-height: 43px;
+        flex: 1;
+        justify-content: center;
+        gap: 5px;
+        padding: 5px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .menu-item i {
+        flex-basis: 25px;
+        width: 25px;
+        height: 28px;
+        font-size: 21px;
+    }
+
+    .principal {
+        padding: 15px 13px;
+    }
+
+    .encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .estado-sistema {
+        align-self: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .periodos {
+        gap: 7px;
+    }
+
+    .periodo {
+        width: auto;
+        flex: 1;
+        height: 48px;
+        gap: 6px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   PANEL DE GRÁFICAS
+   ========================================== */
+.ec-dashboard {
+    width: 100%;
+    height: 620px;
+    min-height: 620px;
+    color: #eef8ff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 18px;
+}
+
+.ec-dashboard * {
+    box-sizing: border-box;
+}
+
+.ec-dashboard .ec-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(310px, .95fr);
+    gap: 16px;
+    flex: 1.05;
+    min-height: 0;
+}
+
+.ec-dashboard .ec-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 16px;
+    flex: .95;
+    min-height: 0;
+}
+
+/* ==========================================
+   TARJETAS GENERALES
+   ========================================== */
+.ec-dashboard .ec-card {
+    min-width: 0;
+    min-height: 0;
+    padding: 17px 18px;
+    overflow: hidden;
+    border: 1px solid rgba(37, 177, 231, .68);
+    border-radius: 19px;
+    background: linear-gradient(
+        145deg,
+        rgba(8, 48, 91, .94),
+        rgba(3, 28, 61, .94)
+    );
+    box-shadow:
+        inset 0 0 16px rgba(0, 174, 255, .08),
+        0 5px 16px rgba(0, 10, 30, .2);
+}
+
+.ec-dashboard .ec-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    color: #f1f8ff;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.ec-dashboard .ec-symbol {
+    color: #11c5f2;
+    font-size: 23px;
+    flex: 0 0 auto;
+}
+
+/* ==========================================
+   GRÁFICAS
+   ========================================== */
+.ec-dashboard .ec-chart-wrap {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 42px);
+    min-height: 220px;
+}
+
+/* ==========================================
+   LECTURA ACTUAL
+   ========================================== */
+.ec-dashboard .ec-current {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px;
+}
+
+.ec-dashboard .ec-current .ec-card-title {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+}
+
+.ec-dashboard .ec-current .ec-reading-list {
+    display: grid;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* CONTENEDOR DE CADA SENSOR */
+.ec-dashboard .ec-current .ec-reading {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-rows: 1fr;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 55px;
+    padding: 8px 10px;
+    border: 1px solid rgba(36, 145, 196, .55);
+    border-radius: 12px;
+    background: rgba(5, 39, 75, .9);
+    overflow: hidden;
+}
+
+/* ICONO */
+.ec-dashboard .ec-current .ec-reading-icon {
+    grid-column: 1;
+    grid-row: 1;
+    color: #20c9f3;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* NOMBRE Y ESTADO */
+.ec-dashboard .ec-current .ec-reading > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+.ec-dashboard .ec-current .ec-reading-name {
+    color: #d7eaff;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* VALORES DENTRO DE SU RECUADRO */
+.ec-dashboard .ec-current .ec-reading-value {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    color: #f5faff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 5px 7px;
+    border: 1px solid rgba(32, 201, 243, .3);
+    border-radius: 7px;
+    background: rgba(10, 102, 145, .3);
+}
+
+/* ESTADO EN RANGO */
+.ec-dashboard .ec-current .ec-reading-state {
+    display: inline-block;
+    margin: 0;
+    padding: 3px 8px;
+    border-radius: 14px;
+    color: #c9ffe0;
+    background: #087b50;
+    font-size: 9px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   HISTORIAL DE LECTURAS
+   ========================================== */
+.ec-dashboard .ec-table-wrap {
+    width: 100%;
+    height: calc(100% - 42px);
+    overflow: auto;
+}
+
+.ec-dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ec-dashboard th {
+    padding: 11px 9px;
+    color: #e6f5ff;
+    background: rgba(17, 62, 105, .95);
+    text-align: left;
+    font-weight: 600;
+}
+
+.ec-dashboard td {
+    padding: 10px 9px;
+    color: #e1efff;
+    border-bottom: 1px solid rgba(65, 139, 184, .2);
+}
+
+.ec-dashboard tbody tr:hover {
+    background: rgba(13, 91, 143, .25);
+}
+
+.ec-dashboard .ec-tag {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 13px;
+    color: #d7ffe9;
+    background: #079c59;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   ADAPTACIÓN DEL DASHBOARD
+   ========================================== */
+@media (max-width: 1100px) {
+
+    .ec-dashboard {
+        height: auto;
+        min-height: 620px;
+    }
+
+    .ec-dashboard .ec-grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(280px, .9fr);
+        min-height: 310px;
+    }
+
+    .ec-dashboard .ec-bottom {
+        min-height: 275px;
+    }
+
+    .ec-dashboard .ec-card {
+        min-height: 0;
+    }
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA MÓVILES
+   ========================================== */
+@media (max-width: 760px) {
+
+    .ec-dashboard {
+        height: auto;
+        min-height: 0;
+        gap: 13px;
+    }
+
+    .ec-dashboard .ec-grid,
+    .ec-dashboard .ec-bottom {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .ec-dashboard .ec-card {
+        min-height: 270px;
+    }
+
+    .ec-dashboard .ec-current {
+        min-height: 330px;
+    }
+
+    .ec-dashboard .ec-chart-wrap {
+        height: 190px;
+    }
+
+    .ec-dashboard .ec-table-wrap {
+        overflow-x: auto;
+    }
+
+    .ec-dashboard .ec-current .ec-reading-list {
+        grid-template-rows: repeat(4, minmax(58px, auto));
+    }
+
+    .ec-dashboard .ec-current .ec-reading {
+        grid-template-columns: 30px minmax(0, 1fr);
+        min-height: 65px;
+    }
+
+    .ec-dashboard .ec-current .ec-reading-icon {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .ec-dashboard .ec-current .ec-reading > div:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .ec-dashboard .ec-current .ec-reading-value {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        font-size: 12px;
+    }
+
+    .ec-dashboard .ec-current .ec-reading-state {
+        grid-column: 2;
+        grid-row: 3;
+    }
+}
