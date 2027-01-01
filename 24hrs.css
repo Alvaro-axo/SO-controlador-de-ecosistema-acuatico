@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+:root{--panel:rgba(3,19,40,.91);--borde:#219ebc;--azul:#00c8f0;--texto:#f4f8ff;--suave:#c5d9ed}
+body{margin:0;min-height:100vh;background:url("imagenes/Fondo.jpg") center/cover fixed no-repeat;font-family:"Roboto Condensed",sans-serif;color:var(--texto);display:flex}
+button,input{font:inherit}
+.menu-lateral{width:230px;min-width:230px;min-height:calc(100vh - 30px);margin:15px;background:rgba(3,19,40,.88);border:1px solid var(--borde);border-radius:32px;position:relative;overflow:hidden;flex-shrink:0}
+.marca{padding:20px 18px 15px;text-align:center;border-bottom:1px solid #173959}
+.logo-imagen{width:100%;max-width:190px;height:auto;display:block;margin:auto}
+.marca p{margin:3px 0 0;color:#d5e6f7;line-height:1.35;font-size:14px}
+.menu-navegacion{display:flex;flex-direction:column;gap:8px;margin-top:24px;padding:0 10px}
+.menu-navegacion a{display:flex;align-items:center;gap:14px;padding:14px 15px;color:white;text-decoration:none;font-size:16px;border-radius:30px;transition:.2s}
+.menu-navegacion i{font-size:25px;color:#c5d9f5}
+.menu-navegacion a:hover{background:#124675}
+.menu-navegacion .activo{background:linear-gradient(90deg,#00c6ff,#0065b3);border:1px solid #58e9ff;box-shadow:0 0 18px #00bfff}
+.planta-izquierda{position:absolute;width:100%;bottom:-30px;left:0;opacity:.9;pointer-events:none}
+.contenido{flex:1;min-width:0;margin:15px 15px 15px 0;display:flex;flex-direction:column;gap:14px}
+.panel,.encabezado{background:var(--panel);border:1px solid rgba(33,158,188,.8);border-radius:25px;box-shadow:0 8px 25px rgba(0,0,0,.18)}
+.encabezado{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.titulo{display:flex;align-items:center;gap:15px}
+.icono-titulo{font-size:48px;color:var(--azul)}
+.titulo h1{font-size:30px;margin:0}
+.titulo p{margin:4px 0 0;color:#d4e5f7;font-size:15px}
+.info-sistema{display:flex;align-items:center;gap:15px;background:#051a33;padding:12px 17px;border-radius:28px;font-size:14px}
+.estado{color:#00e676;display:flex;align-items:center;gap:8px}
+.punto-verde{width:11px;height:11px;background:#00e676;border-radius:50%;box-shadow:0 0 10px #00e676}
+.separador{height:25px;width:1px;background:#7798b5}
+.info-sistema i{color:#78cdec;font-size:19px}
+.barra-filtros{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.botones-periodo{display:flex;gap:8px;flex-wrap:wrap}
+.periodo,.boton-aplicar{border:1px solid transparent;border-radius:25px;padding:10px 17px;color:#dcecff;background:rgba(20,54,91,.8);cursor:pointer;transition:.2s}
+.periodo i{margin-right:6px}
+.periodo:hover,.periodo.activo{background:linear-gradient(90deg,#00c6ff,#0065b3);color:white;box-shadow:0 0 13px rgba(0,191,255,.45)}
+.nota-datos{font-size:12px;color:#b9cee3}
+.fechas-personalizadas{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.fechas-personalizadas label{font-size:13px;color:var(--suave)}
+.fechas-personalizadas input{background:#0b2748;color:white;border:1px solid #287ba2;border-radius:8px;padding:7px}
+.boton-aplicar{background:#087ca9}
+.fila-principal,.fila-inferior{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.85fr);gap:14px}
+.panel{padding:16px;min-width:0}
+.panel-titulo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.panel-titulo h2{font-size:20px;margin:0;display:flex;align-items:center;gap:10px}
+.panel-titulo h2 i{color:#00c8f0;font-size:23px}
+.subtitulo{color:#b7cee5;font-size:12px}
+.grafica-contenedor{height:270px;position:relative}
+.grafica-barras{height:255px}
+.aclaracion{font-size:11px;color:#a9c1d9;margin:8px 2px 0}
+.tarjetas-sensores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tarjeta{min-height:112px;padding:13px 11px;border-radius:18px;background:rgba(12,42,75,.88);border:1px solid;display:flex;align-items:center;gap:12px;min-width:0}
+.tarjeta>i{font-size:36px}
+.tarjeta div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tarjeta span{font-size:14px;color:#d5e6f7}
+.tarjeta strong{font-size:23px;white-space:nowrap}
+.tarjeta small{font-size:12px;color:#00e676}
+.sensor-temp{border-color:#18bce9;color:#24c9f3}.sensor-ph{border-color:#12c98a;color:#21d99b}.sensor-sales{border-color:#a16bff;color:#b18aff}.sensor-nivel{border-color:#f5a623;color:#ffb83f}
+.panel-historial{min-width:0}
+.boton-descarga{background:#0d5680;color:white;border:1px solid #168db5;border-radius:18px;padding:7px 12px;cursor:pointer}
+.tabla-contenedor{overflow:auto;max-height:255px;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:570px;font-size:13px}
+thead{position:sticky;top:0;background:#12375f;z-index:1}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid rgba(111,157,194,.18);white-space:nowrap}
+th{color:#e7f3ff;font-weight:600}
+td{color:#d7e7f7}
+.estado-etiqueta{display:inline-block;background:#087d4b;color:#eafff3;padding:4px 10px;border-radius:15px;font-size:11px}
+.estado-etiqueta.medio{background:#94620a}.estado-etiqueta.mal{background:#922d39}
+footer{text-align:center;color:#b6cbe0;font-size:12px;padding:3px}
+@media(max-width:1050px){.fila-principal,.fila-inferior{grid-template-columns:1fr}.panel-resumen .tarjetas-sensores{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){body{display:block}.menu-lateral{width:auto;min-width:0;min-height:0;margin:8px;border-radius:20px}.marca{padding:8px}.logo-imagen{max-width:115px}.marca p{display:none}.menu-navegacion{flex-direction:row;overflow-x:auto;margin:8px 0;padding:0 8px}.menu-navegacion a{white-space:nowrap;padding:10px;font-size:13px}.menu-navegacion i{font-size:19px}.planta-izquierda{display:none}.contenido{margin:8px}.titulo h1{font-size:24px}.icono-titulo{font-size:35px}.info-sistema{font-size:12px}.panel-resumen .tarjetas-sensores{grid-template-columns:1fr 1fr}.grafica-contenedor{height:250px}}
+@media(max-width:430px){.tarjeta{gap:7px;padding:10px}.tarjeta>i{font-size:27px}.tarjeta strong{font-size:19px}.barra-filtros{align-items:flex-start}.botones-periodo{width:100%}.periodo{flex:1;padding:9px 7px;font-size:12px}}

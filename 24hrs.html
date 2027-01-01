@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoControl | Datos y Gráficas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="24hrs.css">
+</head>
+<body>
+
+  <aside class="menu-lateral">
+    <div class="marca">
+      <img src="imagenes/Logo.png" alt="Logo de EcoControl" class="logo-imagen">
+
+    </div>
+
+    <nav class="menu-navegacion">
+      <a href="index.html"><i class="bi bi-house-door-fill"></i>Inicio</a>
+      <a href="24hrs.html" class="activo"><i class="bi bi-bar-chart-fill"></i>Datos y Gráficas</a>
+      <a href="sensores.html"><i class="bi bi-wifi"></i>Sensores</a>
+      <a href="reportes.html"><i class="bi bi-file-earmark-text-fill"></i>Reportes</a>
+    </nav>
+
+    <img src="imagenes/PlantaIzquierda.png" class="planta-izquierda" alt="">
+  </aside>
+
+  <main class="contenido">
+
+    <header class="encabezado">
+      <div class="titulo">
+        <i class="bi bi-bar-chart-fill icono-titulo"></i>
+        <div>
+          <h1>Datos y Gráficas</h1>
+          <p>Consulta el historial y comportamiento de los parámetros del agua</p>
+        </div>
+      </div>
+
+      <div class="info-sistema">
+        <span class="estado">
+          <span class="punto-verde"></span>
+          Sistema en línea
+        </span>
+        <span class="separador"></span>
+        <span><i class="bi bi-calendar3"></i> <span id="fechaHora"></span></span>
+      </div>
+    </header>
+
+    <!-- FILTROS DE PERIODOS -->
+    <section class="barra-filtros panel">
+
+      <div class="botones-periodo" role="group" aria-label="Periodo de consulta">
+
+        <a href="24hrs.html" class="periodo activo">
+          <i class="bi bi-clock"></i> Últimas 24 h
+        </a>
+
+        <a href="7dias.html" class="periodo">
+          <i class="bi bi-calendar-week"></i> 7 días
+        </a>
+
+        <a href="30dias.html" class="periodo">
+          <i class="bi bi-calendar3"></i> 30 días
+        </a>
+
+      </div>
+
+      <span class="nota-datos">
+        <i class="bi bi-info-circle"></i>
+        Datos demostrativos para pruebas
+      </span>
+
+    </section>
+
+    <!-- FILA PRINCIPAL -->
+    <section class="fila-principal">
+
+      <article class="panel panel-evolucion">
+
+        <div class="panel-titulo">
+          <h2><i class="bi bi-water"></i> Evolución de parámetros</h2>
+          <span class="subtitulo" id="textoPeriodo">Últimas 24 horas</span>
+        </div>
+
+        <div class="grafica-contenedor">
+          <canvas id="graficaEvolucion" aria-label="Gráfica de evolución de parámetros"></canvas>
+        </div>
+
+        <p class="aclaracion">
+          Cada parámetro se muestra normalizado de 0 a 100 para facilitar la comparación de tendencias.
+        </p>
+
+      </article>
+
+      <article class="panel panel-resumen">
+
+        <div class="panel-titulo">
+          <h2><i class="bi bi-list-ul"></i> Resumen actual</h2>
+        </div>
+
+        <div class="tarjetas-sensores">
+
+          <div class="tarjeta sensor-temp">
+            <i class="bi bi-thermometer-half"></i>
+            <div>
+              <span>Temperatura</span>
+              <strong id="valorTemperatura">24.8 °C</strong>
+              <small id="estadoTemperatura">Óptimo</small>
+            </div>
+          </div>
+
+          <div class="tarjeta sensor-ph">
+            <i class="bi bi-droplet-half"></i>
+            <div>
+              <span>pH</span>
+              <strong id="valorPh">7.2</strong>
+              <small id="estadoPh">Óptimo</small>
+            </div>
+          </div>
+
+          <div class="tarjeta sensor-sales">
+            <i class="bi bi-moisture"></i>
+            <div>
+              <span>Sales</span>
+              <strong id="valorSales">0.50 ppt</strong>
+              <small id="estadoSales">Óptimo</small>
+            </div>
+          </div>
+
+          <div class="tarjeta sensor-nivel">
+            <i class="bi bi-water"></i>
+            <div>
+              <span>Nivel del agua</span>
+              <strong id="valorNivel">92 %</strong>
+              <small id="estadoNivel">Óptimo</small>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </section>
+
+    <!-- FILA INFERIOR -->
+    <section class="fila-inferior">
+
+      <article class="panel panel-comparativa">
+
+        <div class="panel-titulo">
+          <h2><i class="bi bi-bar-chart-line-fill"></i> Gráfica comparativa</h2>
+          <span class="subtitulo">Valor actual vs. promedio</span>
+        </div>
+
+        <div class="grafica-contenedor grafica-barras">
+          <canvas id="graficaComparativa" aria-label="Comparación de valores actuales y promedios"></canvas>
+        </div>
+
+        <p class="aclaracion">
+          Índice relativo al rango óptimo de cada sensor (0–100); no representa la unidad física.
+        </p>
+
+      </article>
+
+      <article class="panel panel-historial">
+
+        <div class="panel-titulo">
+          <h2><i class="bi bi-clipboard-data-fill"></i> Historial de lecturas</h2>
+          <button id="descargarCsv" class="boton-descarga">
+            <i class="bi bi-download"></i> CSV
+          </button>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Temperatura</th>
+                <th>pH</th>
+                <th>Sales</th>
+                <th>Nivel</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoHistorial"></tbody>
+          </table>
+        </div>
+
+      </article>
+
+    </section>
+
+    <footer>
+      EcoControl · Panel de consulta de datos del ecosistema acuático
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="24hrs.js"></script>
+
+</body>
+</html>
