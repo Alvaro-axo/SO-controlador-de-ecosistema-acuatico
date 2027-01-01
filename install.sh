@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-#Elimiacion de apps ineserarias
+#Elimiacion de apps innecesarias
 
 sudo apt purge \
   libreoffice* \
