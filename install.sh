@@ -26,6 +26,7 @@ APPS_REMOVE=(
   parole
   meteo-qt
   xsane
+  orca                 # lector de pantalla / audio descriptivo
 )
 
 usage() {
@@ -34,6 +35,7 @@ Uso: ./install.sh <accion> [opciones]
 
 Acciones:
   remove-apps        Elimina apps innecesarias (paso 1)
+  remove-orca        Detiene y elimina el audio descriptivo (Orca)
   install-packages   Instala paquetes necesarios (pendiente de configurar)
   place-files        Copia/ubica archivos de configuración (pendiente de configurar)
   help               Muestra esta ayuda
@@ -46,6 +48,7 @@ Opciones:
 Ejemplos:
   ./install.sh remove-apps --dry-run
   ./install.sh remove-apps --yes
+  ./install.sh remove-orca --yes
 EOF
 }
 
@@ -99,10 +102,53 @@ remove_apps() {
     return 0
   fi
 
+  # Detener el audio descriptivo (Orca) antes de eliminar el paquete.
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    log "SIMULACIÓN: se ejecutaría 'pkill orca' antes de purgar."
+  else
+    pkill orca 2>/dev/null || true
+  fi
+
   apt_get purge -y "${APPS_REMOVE[@]}"
   apt_get autoremove --purge -y
 
   log "Paso 'remove-apps' finalizado."
+}
+
+remove_orca() {
+  require_apt
+
+  log "Paso: eliminación del audio descriptivo (Orca)"
+  echo
+  echo "Equivalente manual en una terminal:"
+  echo "  1) pkill orca                 # detiene el audio descriptivo en sesión"
+  echo "  2) su -                       # ingresa la contraseña para cambiar a root"
+  echo "  3) apt remove orca            # remueve el paquete por completo"
+  echo
+  echo "Este script hace lo mismo con 'pkill orca' y 'sudo apt-get remove -y orca'"
+  echo "(sudo solicita la contraseña en lugar de abrir un shell interactivo con 'su -')."
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "Modo: SIMULACIÓN (--dry-run). No se realizarán cambios."
+  else
+    echo "Modo: REAL. Se aplicarán cambios al sistema."
+  fi
+  echo
+
+  if ! confirm; then
+    log "Operación cancelada."
+    return 0
+  fi
+
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    log "SIMULACIÓN: se ejecutaría 'pkill orca'."
+    apt_get remove -y orca
+  else
+    pkill orca 2>/dev/null || true
+    log "Audio descriptivo detenido ('pkill orca')."
+    apt_get remove -y orca
+  fi
+
+  log "Paso 'remove-orca' finalizado."
 }
 
 install_packages() {
@@ -149,6 +195,9 @@ done
 case "$ACTION" in
   remove-apps)
     remove_apps
+    ;;
+  remove-orca)
+    remove_orca
     ;;
   install-packages)
     install_packages
